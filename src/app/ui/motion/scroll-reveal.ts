@@ -1,50 +1,44 @@
 /**
- * Progressive Scroll Reveal Engine
- * Uses browser-native IntersectionObserver to trigger smooth, GPU-accelerated
- * entrance animations as elements scroll into the viewport.
- * Safe for SSR and prerendering.
+ * One-shot reading-level cascade scroll reveal engine.
+ * Safe for SSR and prerendering; respects prefers-reduced-motion.
  */
 const NOOP = (): void => undefined;
 
 export function initScrollReveal(rootElement: HTMLElement = document.body): () => void {
-  if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
     return NOOP;
   }
 
-  // Respect user preference for reduced motion
+  document.documentElement.classList.add('js-reveal');
+
+  const targets = rootElement.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)');
+  if (targets.length === 0) return NOOP;
+
   const prefersReducedMotion =
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) {
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-visible'));
     return NOOP;
   }
 
-  // Mark document as motion-ready so initial hidden states only apply when JS is active
-  document.documentElement.classList.add('motion-ready');
-
-  const targets = rootElement.querySelectorAll<HTMLElement>(
-    '.reveal-on-scroll:not(.is-revealed), .interfaces-grid:not(.is-revealed), .clarity-cards-grid:not(.is-revealed), .founders-grid:not(.is-revealed)'
-  );
-
-  if (targets.length === 0) return NOOP;
-
   const observer = new IntersectionObserver(
     (entries, obs) => {
-      entries.forEach((entry) => {
+      for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
+          entry.target.classList.add('is-visible');
           obs.unobserve(entry.target);
         }
-      });
+      }
     },
     {
-      root: null,
-      rootMargin: '0px 0px -24px 0px',
-      threshold: 0.01
+      threshold: 0.12,
+      rootMargin: '0px 0px -36px 0px'
     }
   );
 
-  targets.forEach((target) => observer.observe(target));
+  targets.forEach((el) => observer.observe(el));
 
   return () => observer.disconnect();
 }

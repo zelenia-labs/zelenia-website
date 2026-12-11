@@ -1,230 +1,124 @@
-.site-header {
+.hero-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 100;
+  z-index: 40;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid rgba(197, 206, 219, 0.08);
   background: transparent;
-  border-bottom: 1px solid transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  transform: translate3d(0, 0, 0);
   transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    backdrop-filter 0.3s ease,
-    -webkit-backdrop-filter 0.3s ease;
-  transform: translateY(0);
+    transform 360ms var(--ease-out-expo),
+    background-color 260ms ease,
+    border-color 260ms ease;
+  will-change: transform;
 }
 
-/* Scrolled state with frosted glass background applied */
-.site-header.is-scrolled,
-.site-header.is-scrolled-up {
-  transform: translateY(0);
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 4px 20px var(--color-ink-faint);
+.hero-header.is-nav-hidden {
+  transform: translate3d(0, -100%, 0);
 }
 
-.header-inner {
+.hero-header.is-scrolled-dark {
+  background: rgba(6, 8, 13, 0.94);
+  border-bottom-color: rgba(197, 206, 219, 0.14);
+}
+
+.hero-header.is-scrolled-light {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom-color: rgba(17, 19, 23, 0.1);
+}
+
+.hero-header.is-scrolled-light .brand-mark,
+.hero-header.is-scrolled-light .nav-links a:hover,
+.hero-header.is-scrolled-light .nav-links a:focus-visible {
+  color: var(--ink-dark);
+}
+
+.hero-header.is-scrolled-light .nav-links {
+  color: var(--ink-dark-muted);
+}
+
+.hero-header.is-scrolled-light .nav-cta {
+  background: var(--ink-dark);
+  border-color: var(--ink-dark);
+  color: var(--ink-pure-white);
+}
+
+.hero-header.is-scrolled-light .nav-cta:hover,
+.hero-header.is-scrolled-light .nav-cta:focus-visible {
+  background: var(--btn-dark-hover);
+  border-color: var(--btn-dark-hover);
+  color: var(--ink-pure-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-header {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+}
+
+.hero-nav {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  max-inline-size: 1440px;
-  margin-inline: auto;
-  padding-inline: clamp(1.5rem, 4.4vw, 4rem);
-  padding-block: 0.75rem;
-  box-sizing: border-box;
+  gap: 1.5rem;
 }
 
-/* Zelenia Logo Mark */
-.site-logo {
+.brand-mark {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  line-height: 1;
+  gap: 0.7rem;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  color: var(--ink-pure-white);
 }
 
-.site-logo-mark {
-  font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 2.2vw, 1.7rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--color-white);
-  -webkit-text-stroke: 0.1px var(--color-white);
-  paint-order: stroke fill;
-  line-height: 1.15;
-  display: inline-block;
-  user-select: none;
-  transition:
-    color var(--transition-fast),
-    -webkit-text-stroke-color var(--transition-fast),
-    opacity var(--transition-fast);
-}
-
-.site-logo:hover .site-logo-mark {
-  opacity: 0.85;
-}
-
-/* On floating nav (scrolled state) and subpages, transition logo to studio charcoal */
-.site-header.is-scrolled .site-logo-mark,
-.site-header.is-scrolled-up .site-logo-mark,
-.site-header.is-subpage .site-logo-mark {
-  color: var(--text);
-  -webkit-text-stroke: 0.1px var(--text);
-}
-
-.site-header.is-scrolled .site-logo:hover .site-logo-mark,
-.site-header.is-scrolled-up .site-logo:hover .site-logo-mark,
-.site-header.is-subpage .site-logo:hover .site-logo-mark {
-  color: var(--dark-ink);
-  -webkit-text-stroke: 0.1px var(--dark-ink);
-  opacity: 1;
-}
-
-/* Site Navigation Links */
-.site-nav {
+.nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(0.75rem, 1.8vw, 1.5rem);
-}
-
-.nav-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  color: var(--color-slate-tint);
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: none;
-  padding-block: 0.35rem;
-  padding-inline: 0.15rem;
-  background: transparent;
-  border: none;
-  transition: color var(--transition-fast);
-  white-space: nowrap;
-}
-
-/* Architectural hairline underline indicator (no chips, no circle dots) */
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background-color: var(--color-white);
-  border-radius: 1px;
-  transform: scaleX(0);
-  transform-origin: center;
-  opacity: 0;
-  transition:
-    transform var(--transition-fast),
-    opacity var(--transition-fast);
-}
-
-.nav-link:hover {
-  color: var(--color-white);
-}
-
-.nav-link:hover::after {
-  transform: scaleX(0.4);
-  opacity: 0.5;
-}
-
-.nav-link.is-active {
-  color: var(--color-white);
+  gap: clamp(1.25rem, 3.2vw, 2.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.94rem;
   font-weight: 600;
+  color: var(--ink-light-muted);
 }
 
-.nav-link.is-active::after {
-  transform: scaleX(1);
-  opacity: 1;
-}
-
-/* On floating nav (scrolled state) and subpages, links match editorial typography */
-.site-header.is-scrolled .nav-link,
-.site-header.is-scrolled-up .nav-link,
-.site-header.is-subpage .nav-link {
-  color: var(--color-text-muted-alt);
-  font-weight: 500;
-}
-
-.site-header.is-scrolled .nav-link::after,
-.site-header.is-scrolled-up .nav-link::after,
-.site-header.is-subpage .nav-link::after {
-  background-color: var(--dark-ink);
-}
-
-.site-header.is-scrolled .nav-link:hover,
-.site-header.is-scrolled-up .nav-link:hover,
-.site-header.is-subpage .nav-link:hover {
-  color: var(--dark-ink);
-}
-
-.site-header.is-scrolled .nav-link.is-active,
-.site-header.is-scrolled-up .nav-link.is-active,
-.site-header.is-subpage .nav-link.is-active {
-  color: var(--dark-ink);
-  font-weight: 600;
-}
-
-/* Header Pill CTA Button matching design.svg (w=102, h=35, rx=17.5) */
-.header-cta {
-  display: flex;
-  align-items: center;
-}
-
-.btn--pill-header {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  height: 31px;
-  min-height: 31px;
-  padding-block: 0;
-  padding-inline: 1.15rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-white);
-  color: var(--text);
-  font-size: 0.8125rem;
-  font-weight: 550;
-  line-height: 1;
-  text-decoration: none;
-  border: 1px solid transparent;
-  box-shadow: 0 2px 10px var(--color-black-subtle);
+.nav-links a {
+  padding-block: 0.25rem;
   transition:
-    background-color var(--transition-fast),
-    color var(--transition-fast),
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
+    color 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
 }
 
-.btn--pill-header:hover {
-  background-color: var(--color-surface-hover);
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--ink-pure-white);
 }
 
-/* On floating nav and subpages, provide authoritative dark pill CTA */
-.site-header.is-scrolled .btn--pill-header,
-.site-header.is-scrolled-up .btn--pill-header,
-.site-header.is-subpage .btn--pill-header {
-  background-color: var(--dark-ink);
-  color: var(--color-white);
-  border-color: transparent;
-  box-shadow: 0 2px 8px var(--color-ink-subtle);
+.nav-cta {
+  padding: 0.48rem 1.05rem;
+  border: 1px solid rgba(244, 246, 249, 0.34);
+  border-radius: 999px;
+  background: rgba(244, 246, 249, 0.06);
+  color: var(--ink-pure-white);
 }
 
-.site-header.is-scrolled .btn--pill-header:hover,
-.site-header.is-scrolled-up .btn--pill-header:hover,
-.site-header.is-subpage .btn--pill-header:hover {
-  background-color: var(--color-dark-ink-hover);
+.nav-cta:hover,
+.nav-cta:focus-visible {
+  background: rgba(244, 246, 249, 0.14);
+  border-color: rgba(244, 246, 249, 0.65);
 }
 
-/* Active state when on /contact */
-.site-header .btn--pill-header.is-active {
-  box-shadow:
-    0 0 0 1.5px var(--dark-ink),
-    0 4px 14px var(--color-ink-medium);
+@media (max-width: 640px) {
+  .nav-links li:not(:last-child) {
+    display: none;
+  }
 }

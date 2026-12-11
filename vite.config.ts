@@ -34,7 +34,8 @@ function contentMarkdownPlugin(): Plugin {
 // https://vitejs.dev/config/
 export default defineConfig(() => ({
   build: {
-    target: ['es2020']
+    target: ['es2020'],
+    sourcemap: false
   },
   resolve: {
     mainFields: ['module']
@@ -49,20 +50,9 @@ export default defineConfig(() => ({
             sitemap: {
               priority: '1.0'
             }
-          },
-
-          {
-            route: '/about',
-            sitemap: {
-              priority: '0.9'
-            }
-          },
-          {
-            route: '/contact',
-            sitemap: {
-              priority: '0.9'
-            }
           }
+          // Future Markdown case study routes can be added here via:
+          // { contentDir: 'src/content/case-studies', transform: (file) => `/work/${file.attributes['slug'] ?? file.name}` }
         ],
         sitemap: {
           host: 'https://zelenia.com'

@@ -1,46 +1,27 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { TestBed } from '@angular/core/testing';
+import { LandingContent } from '../../content/landing.model';
+import indexContent from '../../pages/index.content.md';
 import { Leadership } from './leadership';
 
-describe('Leadership Component (Meet the Founders CTA)', () => {
-  let fixture: ComponentFixture<Leadership>;
-  let component: Leadership;
+const copy = (indexContent as LandingContent).about;
 
+describe('Leadership', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Leadership],
-      providers: [provideRouter([])]
+      imports: [Leadership]
     }).compileComponents();
+  });
 
-    fixture = TestBed.createComponent(Leadership);
-    component = fixture.componentInstance;
+  it('renders Alejandro and Yolanda with lazy-loaded portraits', () => {
+    const fixture = TestBed.createComponent(Leadership);
+    fixture.componentRef.setInput('copy', copy);
     fixture.detectChanges();
-  });
+    const el = fixture.nativeElement as HTMLElement;
 
-  it('should initialize the leadership component', () => {
-    expect(component).toBeTruthy();
-    const sectionEl = fixture.nativeElement.querySelector('#founders');
-    expect(sectionEl).toBeTruthy();
-  });
-
-  it('should render both founder profile cards with authentic photos', () => {
-    const cards = fixture.nativeElement.querySelectorAll('.founder-card');
-    expect(cards.length).toBe(2);
-
-    const yolandaImg = fixture.nativeElement.querySelector(
-      'img[src="/assets/images/portrait_yolanda.jpg"]'
-    );
-    const alejandroImg = fixture.nativeElement.querySelector(
-      'img[src="/assets/images/portrait_alejandro.jpg"]'
-    );
-    expect(yolandaImg).toBeTruthy();
-    expect(alejandroImg).toBeTruthy();
-  });
-
-  it('should render the "Learn More About Us" CTA linking to /about', () => {
-    const ctaBtn = fixture.nativeElement.querySelector('.founders-cta-btn');
-    expect(ctaBtn).toBeTruthy();
-    expect(ctaBtn.textContent.trim()).toBe('Learn More About Us');
-    expect(ctaBtn.getAttribute('routerlink') || ctaBtn.getAttribute('href')).toBe('/about');
+    expect(el.textContent).toContain('Alejandro Cuba Ruiz');
+    expect(el.textContent).toContain('Yolanda Santacruz');
+    const imgs = el.querySelectorAll('img.profile-photo');
+    expect(imgs.length).toBe(2);
+    expect(imgs[0].getAttribute('loading')).toBe('lazy');
   });
 });

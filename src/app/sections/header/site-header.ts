@@ -1,202 +1,90 @@
-import { Component, computed, DestroyRef, inject, PLATFORM_ID, signal } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
-import { NavigationEnd, Router, RouterLink } from '@angular/router';
-import { filter } from 'rxjs/operators';
-import headerContent from './header.content.md';
-
-export interface HeaderNavItem {
-  label: string;
-  href: string;
-  fragment?: string;
-}
+import { afterNextRender, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { HeaderState } from '../../state/header.state';
 
 @Component({
   selector: 'app-site-header',
   imports: [RouterLink],
   template: `
     <header
-      class="site-header"
-      [class.is-scrolled]="isScrolled()"
-      [class.is-scrolled-up]="isScrolled()"
-      [class.is-subpage]="currentPath() !== '/'"
-      id="site-header"
+      class="hero-header"
+      [class.is-nav-hidden]="isNavHidden()"
+      [class.is-scrolled-dark]="isScrolledDark()"
+      [class.is-scrolled-light]="isScrolledLight()"
     >
-      <div class="header-inner">
-        <!-- Zelenia Logo Mark -->
-        <a
-          class="site-logo"
-          routerLink="/"
-          aria-label="Zelenia Home"
-          (click)="onLogoClick($event)"
-        >
-          <span class="site-logo-mark" aria-hidden="true">Zelenia</span>
-        </a>
-
-        <!-- Main Nav Links (Our process, About) -->
-        <nav class="site-nav" id="site-navigation" aria-label="Main Navigation">
-          @for (item of navItems; track item.label) {
-            <a
-              class="nav-link"
-              [class.is-active]="isItemActive(item)"
-              [attr.aria-current]="isItemActive(item) ? 'page' : null"
-              [routerLink]="item.href"
-              [fragment]="item.fragment"
-              (click)="onNavClick($event, item)"
-            >
-              {{ item.label }}
-            </a>
-          }
-        </nav>
-
-        <!-- Right Pill Button (x=1274, y=24, w=102, h=35, rx=17.5 in design.svg: 'Book Call') -->
-        <div class="header-cta">
-          <a
-            class="btn btn--pill-header btn--header"
-            [class.is-active]="currentPath() === '/contact'"
-            [attr.aria-current]="currentPath() === '/contact' ? 'page' : null"
-            routerLink="/contact"
-          >
-            {{ headerData.ctaText }}
+      <div class="container">
+        <nav class="hero-nav" aria-label="Primary navigation">
+          <a class="brand-mark" routerLink="/" fragment="top">
+            <span>Zelenia Studio</span>
           </a>
-        </div>
+          <ul class="nav-links">
+            <li><a routerLink="/" fragment="services">What You Get</a></li>
+            <li><a routerLink="/" fragment="about">Who You Work With</a></li>
+            <li><a routerLink="/" fragment="faq">Questions</a></li>
+            <li><a class="nav-cta" routerLink="/" fragment="contact">Request a Review</a></li>
+          </ul>
+        </nav>
       </div>
     </header>
   `
 })
 export class SiteHeader {
-  private readonly router = inject(Router);
-  private readonly platformId = inject(PLATFORM_ID);
+  private readonly headerState = inject(HeaderState);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly isBrowser = isPlatformBrowser(this.platformId);
-  protected readonly headerData = headerContent;
 
-  readonly currentUrl = signal<string>('/');
-  readonly activeSection = signal<string | null>(null);
-  readonly isScrolled = signal<boolean>(false);
-  readonly isScrolledUp = this.isScrolled;
+  protected readonly isNavHidden = signal(false);
+  private readonly scrolledPastHero = signal(false);
+  private readonly scrolledInDark = signal(false);
 
-  readonly navItems: HeaderNavItem[] = headerContent.nav;
+  protected readonly isScrolledLight = computed(
+    () => !this.headerState.hasDarkHero() || this.scrolledPastHero()
+  );
 
-  private observer: IntersectionObserver | null = null;
-
-  readonly currentPath = computed(() => {
-    const raw = this.currentUrl();
-    const clean = raw.split('#')[0].split('?')[0];
-    return clean.length > 1 && clean.endsWith('/') ? clean.slice(0, -1) : clean || '/';
-  });
+  protected readonly isScrolledDark = computed(
+    () => this.headerState.hasDarkHero() && !this.scrolledPastHero() && this.scrolledInDark()
+  );
 
   constructor() {
-    this.currentUrl.set(this.router.url || '/');
+    afterNextRender(() => {
+      let ticking = false;
+      let lastScrollY = window.scrollY;
+      let rafId = 0;
 
-    const navSub = this.router.events
-      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
-      .subscribe((event) => {
-        this.currentUrl.set(event.urlAfterRedirects || event.url);
-        this.setupScrollSpy();
-      });
-
-    this.destroyRef.onDestroy(() => {
-      navSub.unsubscribe();
-      this.cleanupObserver();
-    });
-
-    if (this.isBrowser) {
-      const onScroll = () => {
+      const update = (): void => {
+        ticking = false;
         const currentY = window.scrollY;
-        this.isScrolled.set(currentY > 30);
+        const heroEl = document.getElementById('top');
+        const heroHeight = heroEl ? heroEl.offsetHeight : window.innerHeight;
+        const delta = currentY - lastScrollY;
+        const inLightZone = currentY >= heroHeight - 72;
+
+        this.scrolledPastHero.set(inLightZone);
+        this.scrolledInDark.set(!inLightZone && currentY > 28);
+
+        if (currentY <= 40) {
+          this.isNavHidden.set(false);
+        } else if (delta > 6 && currentY > 96) {
+          this.isNavHidden.set(true);
+        } else if (delta < -6) {
+          this.isNavHidden.set(false);
+        }
+
+        lastScrollY = currentY;
       };
 
+      const onScroll = (): void => {
+        if (ticking) return;
+        ticking = true;
+        rafId = window.requestAnimationFrame(update);
+      };
+
+      update();
       window.addEventListener('scroll', onScroll, { passive: true });
+
       this.destroyRef.onDestroy(() => {
         window.removeEventListener('scroll', onScroll);
+        if (rafId) window.cancelAnimationFrame(rafId);
       });
-
-      onScroll();
-
-      setTimeout(() => {
-        this.setupScrollSpy();
-      }, 50);
-    }
-  }
-
-  isItemActive(item: HeaderNavItem): boolean {
-    const path = this.currentPath();
-    if (item.fragment) {
-      return path === item.href && this.activeSection() === item.fragment;
-    }
-    return path === item.href;
-  }
-
-  onLogoClick(event: Event): void {
-    if (this.currentPath() === '/' && this.isBrowser) {
-      event.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      this.activeSection.set(null);
-      if (window.location.hash) {
-        window.history.pushState(null, '', '/');
-      }
-    }
-  }
-
-  onNavClick(event: Event, item: HeaderNavItem): void {
-    const path = this.currentPath();
-
-    if (item.fragment && path === item.href) {
-      if (typeof document !== 'undefined') {
-        const target = document.getElementById(item.fragment);
-        if (target) {
-          event.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          this.activeSection.set(item.fragment);
-          if (typeof window !== 'undefined' && window.history) {
-            window.history.pushState(null, '', `/#${item.fragment}`);
-          }
-        }
-      }
-    } else if (!item.fragment && path === item.href) {
-      if (typeof window !== 'undefined') {
-        event.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
-  }
-
-  private setupScrollSpy(): void {
-    if (!this.isBrowser) return;
-
-    this.cleanupObserver();
-
-    const path = this.currentPath();
-    if (path !== '/') {
-      this.activeSection.set(null);
-      return;
-    }
-
-    const tracksEl = document.getElementById('tracks');
-    if (tracksEl && 'IntersectionObserver' in window) {
-      this.observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              this.activeSection.set('tracks');
-            } else if (this.activeSection() === 'tracks') {
-              this.activeSection.set(null);
-            }
-          }
-        },
-        {
-          rootMargin: '-15% 0px -45% 0px',
-          threshold: [0, 0.1, 0.2]
-        }
-      );
-      this.observer.observe(tracksEl);
-    }
-  }
-
-  private cleanupObserver(): void {
-    if (this.observer) {
-      this.observer.disconnect();
-      this.observer = null;
-    }
+    });
   }
 }

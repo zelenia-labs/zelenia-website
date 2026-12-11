@@ -1,6 +1,15 @@
-# Zelenia
+# Zelenia Studio
 
-> Zelenia Labs Website.
+> Zelenia Studio redesigns and engineers fast, modern websites that open instantly on every screen.
 
-## About
-Zelenia Labs website and technology initiatives.
+## Focus Areas
+- Web performance optimization and Core Web Vitals (LCP, INP, CLS)
+- Modern interface architecture and conversion-focused UI design
+- Semantic structure for search engines, social previews, and AI assistants
+
+## Specialists
+- Alejandro Cuba Ruiz: Principal Front-end Engineer (Google Developer Expert in Angular, 20+ years experience)
+- Yolanda Santacruz: Lead Product Designer (Fortune 100 and high-growth startup product design)
+
+## Scope
+Front-end architecture, performance engineering, and product UI/UX design. No backend, database, or CMS rebuilds required.

@@ -1,468 +1,310 @@
-/* ==========================================================================
-   Editorial Studio Hero Stage: Atmospheric Cover & Refined Authority
-   Matching Personalized Plan Section Background & Ambient Glow Stack
-   ========================================================================== */
-
-.hero-section {
+.hero-shell {
   position: relative;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 600px;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  background: var(--bg-hero);
+  color: var(--ink-light);
   overflow: hidden;
-  color: var(--color-white);
-  background-color: var(--color-black);
-  background: var(--color-black);
-  box-sizing: border-box;
+  isolation: isolate;
   user-select: none;
   -webkit-user-select: none;
-  -webkit-touch-callout: none;
 }
 
-@media (max-height: 640px) {
-  .hero-section {
-    height: auto;
-    min-height: 100dvh;
-  }
+.cosmos-nebula {
+  position: fixed;
+  inset: -16%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 68% 52% at 50% 40%,
+      rgba(18, 30, 56, 0.32) 0%,
+      rgba(10, 17, 32, 0.12) 50%,
+      transparent 76%
+    ),
+    radial-gradient(circle at 22% 72%, rgba(16, 28, 52, 0.18) 0%, transparent 52%),
+    radial-gradient(circle at 80% 26%, rgba(20, 34, 62, 0.16) 0%, transparent 50%);
+  will-change: transform, opacity;
 }
 
+.hero-shell input,
+.hero-shell textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
 
-/* ==========================================================================
-   High-Performance Atmospheric Interactive Canvas Host
-   ========================================================================== */
-
-.starfield-canvas-host,
-.hero-canvas-host {
-  position: absolute;
+.starfield-layer {
+  position: fixed;
   inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 680ms var(--ease-out-expo);
+  will-change: opacity;
+}
+
+.starfield-layer.is-ready {
+  opacity: 1;
+}
+
+.starfield-canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  pointer-events: none;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 58% 48% at 50% 48%,
+      rgba(6, 8, 13, 0.72) 0%,
+      rgba(6, 8, 13, 0.36) 50%,
+      rgba(6, 8, 13, 0) 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(6, 8, 13, 0.22) 0%,
+      rgba(6, 8, 13, 0) 18%,
+      rgba(6, 8, 13, 0) 82%,
+      rgba(6, 8, 13, 0.58) 100%
+    );
 }
 
-.hero-container {
+.hero-main {
   position: relative;
-  z-index: 6;
-  width: 100%;
-  max-width: var(--shell);
-  margin-inline: auto;
-  padding-inline: var(--space-4, 1.5rem);
-  padding-block-start: clamp(5.5rem, 10vh, 7.5rem);
-  padding-block-end: clamp(1rem, 2vh, 1.75rem);
-  flex-grow: 1;
+  z-index: 2;
+  flex: 1;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.hero-content {
-  max-width: clamp(680px, 60vw, 840px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  user-select: none;
-  -webkit-user-select: none;
-  margin-block: auto;
-}
-
-/* ==========================================================================
-   Hero Content Curtain-Reveal Motion System
-   Synchronized with the intro preloader curtain lifting at 1150ms.
-   Uses progressive enhancement, GPU acceleration, and cubic-bezier(0.16, 1, 0.3, 1).
-   ========================================================================== */
-
-/* State 1: While curtain is active (0ms to 1150ms) */
-html.has-curtain .hero-title,
-html.has-curtain .hero-subheadline,
-html.has-curtain .hero-action-dock,
-html.has-curtain .hero-trust-ribbon,
-html.has-curtain .hero-metrics-bar {
-  opacity: 0;
-  transform: translateY(36px);
-  will-change: opacity, transform;
-}
-
-/* State 2: When curtain begins lifting (at 1150ms) */
-html.curtain-revealing .hero-title,
-html.curtain-revealing .hero-subheadline,
-html.curtain-revealing .hero-action-dock,
-html.curtain-revealing .hero-trust-ribbon,
-html.curtain-revealing .hero-metrics-bar {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-/* Stagger delays matching physical curtain reveal velocity */
-html.curtain-revealing .hero-title {
-  transition-delay: 0.08s;
-}
-
-html.curtain-revealing .hero-subheadline {
-  transition-delay: 0.22s;
-}
-
-html.curtain-revealing .hero-action-dock {
-  transition-delay: 0.36s;
-}
-
-html.curtain-revealing .hero-trust-ribbon,
-html.curtain-revealing .hero-metrics-bar {
-  transition-delay: 0.5s;
-}
-
-/* State 3: When curtain is fully dismissed / on subsequent page visits */
-html.curtain-dismissed .hero-title,
-html.curtain-dismissed .hero-subheadline,
-html.curtain-dismissed .hero-action-dock,
-html.curtain-dismissed .hero-trust-ribbon,
-html.curtain-dismissed .hero-metrics-bar {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Headline */
-.hero-title {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  font-size: clamp(2.75rem, 5.2vw, 4.25rem);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1.15;
-  color: var(--color-white);
-  text-shadow: 0 2px 24px var(--color-black-heavy);
-  user-select: none;
-  -webkit-user-select: none;
-  text-wrap: balance;
-}
-
-.hero-title__line {
-  display: block;
-  line-height: 1.15;
-}
-
-.hero-title__line:first-child,
-.hero-title__line--primary {
-  color: var(--color-white);
-}
-
-.hero-title__line:nth-child(2),
-.hero-title__line--secondary {
-  color: var(--color-sage-light);
-  margin-inline-start: 0;
-}
-
-/* Subheadline */
-.hero-subheadline {
-  margin-block-start: 1.5rem;
-  margin-block-end: 0;
-  max-width: clamp(560px, 52vw, 680px);
-  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
-  line-height: 1.6;
-  color: var(--color-white-reading);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  text-shadow: 0 1px 16px var(--color-black-heavy);
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-/* Action Button */
-.hero-action-dock {
-  margin-block-start: 2.25rem;
-}
-
-.btn--pill-hero {
-  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  height: 43px;
-  padding-inline: 1.75rem;
-  background-color: var(--color-white);
-  color: var(--text);
-  font-size: 0.95rem;
-  font-weight: 550;
-  border-radius: var(--radius-pill);
-  text-decoration: none;
-  border: none;
-  box-shadow: 0 4px 16px var(--color-black-subtle);
-  transition: background-color var(--transition-fast);
+  padding-block: clamp(5.5rem, 9vh, 7.5rem) clamp(2rem, 5vh, 4rem);
 }
 
-.btn--pill-hero:hover {
-  background-color: var(--color-surface-hover);
-  /* Hover animation removed per user instruction */
-}
-
-.hero-arrow {
-  display: inline-block;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  html.has-curtain .hero-title,
-  html.has-curtain .hero-subheadline,
-  html.has-curtain .hero-action-dock,
-  html.has-curtain .hero-trust-ribbon,
-  html.has-curtain .hero-metrics-bar,
-  html.curtain-revealing .hero-title,
-  html.curtain-revealing .hero-subheadline,
-  html.curtain-revealing .hero-action-dock,
-  html.curtain-revealing .hero-trust-ribbon,
-  html.curtain-revealing .hero-metrics-bar,
-  .hero-title,
-  .hero-subheadline,
-  .hero-action-dock,
-  .hero-trust-ribbon,
-  .hero-metrics-bar {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-}
-
-/* ==========================================================================
-   Trust & Authority Ribbon
-   ========================================================================== */
-.hero-trust-ribbon {
-  position: relative;
-  z-index: 6;
-  width: 100%;
-  flex-shrink: 0;
-  border-top: 1px solid var(--color-white-subtle);
-  background: var(--color-black-heavy);
-  padding-block: clamp(1.75rem, 3.5vh, 2.5rem);
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.trust-ribbon-container {
-  width: 100%;
-  max-width: var(--shell);
-  margin-inline: auto;
-  padding-inline: var(--space-4, 1.5rem);
-}
-
-.hero-metrics-bar.trust-ribbon-grid {
-  margin-block-start: 0;
-  padding-block-start: 0;
-  border-top: none;
+.spatial-stage {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
   align-items: center;
+  max-width: 920px;
+  margin-inline: auto;
+  min-height: clamp(340px, 46svh, 440px);
 }
 
-@media (min-width: 860px) {
-  .hero-metrics-bar.trust-ribbon-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(1.5rem, 3.5vw, 3.5rem);
-  }
+.stage-view {
+  grid-area: 1 / 1;
+  width: 100%;
+  opacity: 1;
+  transform: translate3d(100vw, 0, 0);
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+  transition:
+    transform 1050ms var(--ease-out-expo),
+    visibility 0s linear 1050ms;
 }
 
-.trust-item {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+.stage-view.stage-overview,
+.stage-view.is-passed {
+  transform: translate3d(-100vw, 0, 0);
 }
 
-.trust-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: var(--color-white-reading);
-  background: none;
-  border: none;
-  padding: 0;
-}
-
-.trust-icon svg {
-  display: block;
-}
-
-.trust-statement {
-  display: block;
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: var(--color-white-reading);
-  letter-spacing: -0.01em;
-}
-
-.trust-statement strong {
-  color: var(--color-white);
-  font-weight: 600;
-}
-
-/* ==========================================================================
-   Starfield Advisory Banner (Natural Flow / Low-Salience / Non-Intrusive)
-   ========================================================================== */
-.hero-starfield-advisory {
-  position: static;
-  margin-block-start: clamp(1.25rem, 2.5vh, 2rem);
-  margin-block-end: 0.5rem;
-  z-index: 10;
-  max-width: 100%;
+.stage-view.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
   pointer-events: auto;
-  align-self: flex-end;
-  margin-inline-start: auto;
-  margin-inline-end: 0;
-  animation: heroAdvisoryFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  visibility: visible;
+  transition:
+    transform 1050ms var(--ease-out-expo),
+    visibility 0s linear 0s;
 }
 
-@keyframes heroAdvisoryFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.stage-overview {
+  text-align: center;
 }
 
-.advisory-pill {
+.hero-title {
+  margin: 0 0 2rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.65rem, 5.5vw, 4.45rem);
+  font-size-adjust: from-font;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--ink-pure-white);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+
+.hero-title-italic {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-pure-white);
+}
+
+.hero-subtitle {
+  margin: 0 auto 3rem;
+  max-width: 58ch;
+  font-size: clamp(1.0625rem, 1.45vw, 1.2rem);
+  line-height: 1.75;
+  color: var(--silver-mid);
+}
+
+.stage-subview {
+  text-align: left;
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+.btn-back {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.35rem 0.6rem 0.35rem 0.85rem;
-  background: rgba(14, 21, 20, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-xs, 4px);
-  font-size: 0.75rem;
-  line-height: 1.35;
-  color: var(--color-subtext, rgba(255, 255, 255, 0.7));
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-}
-
-.advisory-text {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  white-space: nowrap;
-}
-
-.advisory-msg {
-  color: var(--color-white);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.advisory-instruction {
-  color: var(--color-subtext, rgba(255, 255, 255, 0.7));
-}
-
-.advisory-action-btn {
-  appearance: none;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius-pill);
-  padding: 0.25rem 0.75rem;
-  font-size: 0.72rem;
-  font-weight: 550;
-  color: var(--color-white);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.advisory-action-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: var(--color-sage-light, #c0d1c7);
-}
-
-.advisory-action-btn:focus-visible {
-  outline: 2px solid var(--color-sage-light);
-  outline-offset: 2px;
-}
-
-.advisory-spinner-container {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.22rem 0.65rem;
-  min-height: 24px;
-}
-
-.advisory-spinner {
-  display: inline-block;
-  width: 13px;
-  height: 13px;
-  border: 1.5px solid rgba(255, 255, 255, 0.22);
-  border-top-color: var(--color-white);
-  border-radius: 50%;
-  animation: advisorySpin 0.65s linear infinite;
-}
-
-@keyframes advisorySpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.advisory-dismiss-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.35rem;
-  height: 1.35rem;
+  gap: 0.45rem;
   background: transparent;
-  border: none;
-  border-radius: var(--radius-xs, 4px);
-  color: rgba(255, 255, 255, 0.45);
+  border: 0;
+  padding: 0.25rem 0;
+  margin-bottom: 1.15rem;
+  color: var(--silver-mid);
+  font-size: 0.92rem;
+  font-weight: 600;
   cursor: pointer;
-  padding: 0;
-  flex-shrink: 0;
-  transition: color 0.2s, background-color 0.2s;
+  transition:
+    color 180ms ease,
+    transform 220ms var(--ease-out-expo);
 }
 
-.advisory-dismiss-btn:hover {
-  color: var(--color-white);
-  background: rgba(255, 255, 255, 0.1);
+.btn-back:hover,
+.btn-back:focus-visible {
+  color: var(--silver-bright);
+  transform: translateX(-2px);
+  outline: none;
 }
 
-.advisory-dismiss-btn:focus-visible {
-  outline: 2px solid var(--color-sage-light);
-  outline-offset: 1px;
+.stage-heading {
+  margin: 0 0 2.1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-size-adjust: from-font;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--silver-bright);
 }
 
-@media (max-width: 768px) {
-  .hero-starfield-advisory {
-    margin-block-start: 1rem;
-    margin-block-end: 0.5rem;
-    width: 100%;
-    align-self: flex-start;
-    margin-inline-start: 0;
-    margin-inline-end: auto;
-    display: flex;
-    justify-content: flex-start;
+.path-grid {
+  --split-divider: rgba(197, 206, 219, 0.18);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0;
+}
+
+.path-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0.35rem 1.75rem 0.35rem 0;
+  color: var(--silver-mid);
+  cursor: pointer;
+  transition: color 220ms ease;
+}
+
+.path-btn:nth-child(n + 2) {
+  padding-left: 1.75rem;
+}
+
+.path-btn:last-child {
+  padding-right: 0;
+}
+
+@media (max-width: 820px) {
+  .path-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
-  .advisory-pill {
-    max-width: 100%;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    border-radius: var(--radius-xs, 4px);
-    padding: 0.4rem 0.65rem;
+  .path-btn {
+    padding: 1.25rem 0;
   }
 
-  .advisory-text {
-    flex-wrap: wrap;
-    white-space: normal;
+  .path-btn:nth-child(n + 2) {
+    padding-left: 0;
   }
+}
+
+.path-btn:hover,
+.path-btn:focus-visible {
+  outline: none;
+}
+
+.path-btn-title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--silver-mid);
+  margin-bottom: 0.45rem;
+  transition: color 220ms ease;
+}
+
+.path-btn-desc {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-light-muted);
+  transition: color 220ms ease;
+}
+
+.path-btn:hover .path-btn-title,
+.path-btn:focus-visible .path-btn-title,
+.path-btn:hover .path-btn-desc,
+.path-btn:focus-visible .path-btn-desc {
+  color: var(--ink-pure-white);
+}
+
+.stage-selected-focus {
+  margin: 0 0 0.65rem;
+  font-size: 0.88rem;
+  color: var(--ink-light-muted);
+}
+
+.url-line-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.25rem;
+}
+
+.architectural-input {
+  flex: 1 1 300px;
+  min-width: 0;
+  padding: 0.7rem 0;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  color: var(--silver-bright);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(244, 246, 249, 0.34);
+  border-radius: 0;
+  transition: border-color 220ms ease;
+}
+
+.architectural-input::placeholder {
+  color: var(--ink-light-subtle);
+}
+
+.architectural-input:focus {
+  outline: none;
+  border-bottom-color: var(--silver-bright);
+}
+
+.stage-validation {
+  margin: 0.75rem 0 0;
+  min-height: 1.35rem;
+  font-size: 0.86rem;
+  color: var(--status-error-dark);
 }

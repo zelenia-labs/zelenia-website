@@ -11,17 +11,15 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
-import { IntroPreloader } from './ui/motion/intro-preloader';
 import { initScrollReveal } from './ui/motion/scroll-reveal';
 import { SiteHeader } from './sections/header/site-header';
 import { SiteFooter } from './sections/footer/site-footer';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, IntroPreloader, SiteHeader, SiteFooter],
+  imports: [RouterOutlet, SiteHeader, SiteFooter],
   template: `
-    <app-intro-preloader />
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <app-site-header />
     <main #mainContent id="main-content" tabindex="-1">
       <router-outlet (activate)="onRouteActivate()" />

@@ -1,115 +1,52 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { LandingContent } from '../../content/landing.model';
+import indexContent from '../../pages/index.content.md';
+import { ProjectInquiryState } from '../../state/project-inquiry.state';
 import { Contact } from './contact';
-import { ContactIntake } from './contact-intake';
-import { DiagnosticState } from '../diagnostic/diagnostic-state';
-import { PagespeedClient } from '../hero/pagespeed-client';
 
-describe('Contact Component (Signal Forms)', () => {
-  let fixture: ComponentFixture<Contact>;
-  let component: Contact;
-  let intake: ContactIntake;
-  let pagespeed: PagespeedClient;
+const copy = (indexContent as LandingContent).contact;
+
+describe('Contact', () => {
+  let inquiryState: ProjectInquiryState;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Contact],
-      providers: [ContactIntake, DiagnosticState, PagespeedClient]
+      imports: [Contact]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Contact);
-    component = fixture.componentInstance;
-    intake = TestBed.inject(ContactIntake);
-    pagespeed = TestBed.inject(PagespeedClient);
-    fixture.detectChanges();
+    inquiryState = TestBed.inject(ProjectInquiryState);
+    inquiryState.clearContext();
   });
 
-  it('should initialize with default diagnostic focus and valid pristine state', () => {
-    expect(component).toBeTruthy();
-    const formElement = fixture.nativeElement.querySelector('#contact-form');
-    expect(formElement).toBeTruthy();
+  it('prepopulates notes and shows context indicator when ProjectInquiryState is set', () => {
+    const fixture = TestBed.createComponent(Contact);
+    fixture.componentRef.setInput('copy', copy);
 
-    const emailInput = fixture.nativeElement.querySelector('#work-email') as HTMLInputElement;
-    expect(emailInput.value).toBe('');
-    expect(fixture.nativeElement.querySelector('#email-error')).toBeNull();
+    inquiryState.setContext('Make your site faster', 'https://acme.io/', 'acme.io');
+    fixture.detectChanges();
 
-    const selectEl = fixture.nativeElement.querySelector('#primary-focus') as HTMLSelectElement;
-    expect(selectEl.value).toBe('vitals');
+    const el = fixture.nativeElement as HTMLElement;
+    const indicator = el.querySelector('.context-indicator');
+    expect(indicator?.textContent).toContain('Make your site faster: acme.io');
+    expect(fixture.componentInstance.model().notes).toContain('https://acme.io/');
+
+    (el.querySelector('.context-clear') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(el.querySelector('.context-indicator')).toBeNull();
+    expect(fixture.componentInstance.model().notes).toBe('');
   });
 
-  it('should display validation error when submitting with empty email', async () => {
-    const formElement = fixture.nativeElement.querySelector('#contact-form') as HTMLFormElement;
-    formElement.dispatchEvent(new Event('submit'));
-    fixture.detectChanges();
-    await fixture.whenStable();
-
-    const errorEl = fixture.nativeElement.querySelector('#email-error');
-    expect(errorEl).toBeTruthy();
-    expect(errorEl.textContent).toContain('Please enter your work email address.');
-  });
-
-  it('should allow user to change primary focus in form dropdown', async () => {
-    const selectEl = fixture.nativeElement.querySelector('#primary-focus') as HTMLSelectElement;
-    selectEl.value = 'rebuild';
-    selectEl.dispatchEvent(new Event('change'));
-    fixture.detectChanges();
-    await fixture.whenStable();
-
-    expect(selectEl.value).toBe('rebuild');
-  });
-
-  it('should submit successfully with valid data and show confirmation', async () => {
-    // Fill in email
-    const emailInput = fixture.nativeElement.querySelector('#work-email') as HTMLInputElement;
-    emailInput.value = 'alex@acmecorp.com';
-    emailInput.dispatchEvent(new Event('input'));
-    fixture.detectChanges();
-    await fixture.whenStable();
-
-    const formElement = fixture.nativeElement.querySelector('#contact-form') as HTMLFormElement;
-    formElement.dispatchEvent(new Event('submit'));
+  it('shows validation error when submitted empty', () => {
+    const fixture = TestBed.createComponent(Contact);
+    fixture.componentRef.setInput('copy', copy);
     fixture.detectChanges();
 
-    // Intake submission is asynchronous (600ms simulation)
-    expect(intake.isSubmitting()).toBe(true);
-
-    // Fast-forward or wait for resolution
-    await new Promise((resolve) => setTimeout(resolve, 700));
+    const el = fixture.nativeElement as HTMLElement;
+    (el.querySelector('#contact-form') as HTMLFormElement).dispatchEvent(new Event('submit'));
     fixture.detectChanges();
-    await fixture.whenStable();
 
-    expect(intake.isSubmitting()).toBe(false);
-    expect(intake.isSubmitted()).toBe(true);
-
-    const confirmationEl = fixture.nativeElement.querySelector('#form-confirmation');
-    expect(confirmationEl).toBeTruthy();
-    expect(confirmationEl.textContent).toContain('Architectural Review Requested');
-  });
-
-  it('should automatically prefill companyUrl when PagespeedClient.targetUrl is updated from Hero', async () => {
-    pagespeed.targetUrl.set('https://acmecorp.com');
-    fixture.detectChanges();
-    await fixture.whenStable();
-
-    const companyInput = fixture.nativeElement.querySelector('#company-url') as HTMLInputElement;
-    expect(companyInput.value).toBe('https://acmecorp.com');
-  });
-
-  it('should select an option from focus cards radio group and update model and native select', async () => {
-    const rebuildRadio = fixture.nativeElement.querySelector(
-      '#focus-radio-rebuild'
-    ) as HTMLInputElement;
-    expect(rebuildRadio).toBeTruthy();
-    expect(rebuildRadio.checked).toBe(false);
-
-    rebuildRadio.click();
-    fixture.detectChanges();
-    await fixture.whenStable();
-
-    expect(rebuildRadio.checked).toBe(true);
-    expect(component['model']().focus).toBe('rebuild');
-
-    const selectEl = fixture.nativeElement.querySelector('#primary-focus') as HTMLSelectElement;
-    expect(selectEl.value).toBe('rebuild');
+    const status = el.querySelector('.form-status');
+    expect(status?.classList.contains('form-status--error')).toBe(true);
+    expect(status?.textContent).toContain('Please fill in your name, email, and project note.');
   });
 });
-

@@ -1,58 +1,56 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouteMeta } from '@analogjs/router';
-import { Hero } from '../sections/hero/hero';
-import { EngagementTracks } from '../sections/hero/engagement-tracks';
-import { MetricsTracking } from '../sections/hero/metrics-tracking';
-import { Advantage } from '../sections/advantage/advantage';
-import { PersonalizedPlan } from '../sections/diagnostic/personalized-plan';
-import { Leadership } from '../sections/leadership/leadership';
+import { LandingContent } from '../content/landing.model';
+import { Contact } from '../sections/contact/contact';
 import { Faq } from '../sections/faq/page-faq';
-import { SendMessage } from '../sections/send-message/send-message';
+import { Hero } from '../sections/hero/hero';
+import { Leadership } from '../sections/leadership/leadership';
+import { Services } from '../sections/services/services';
+import { HeaderState } from '../state/header.state';
 import indexContent from './index.content.md';
 
+const content = indexContent as LandingContent;
+
 export const routeMeta: RouteMeta = {
-  title: indexContent.meta.title,
+  title: content.meta.title,
   meta: [
     {
       name: 'description',
-      content: indexContent.meta.description
+      content: content.meta.description
     },
     {
       property: 'og:title',
-      content: indexContent.meta.ogTitle
+      content: content.meta.ogTitle
     },
     {
       property: 'og:description',
-      content: indexContent.meta.ogDescription
+      content: content.meta.ogDescription
     },
     {
       property: 'og:image',
-      content: indexContent.meta.ogImage
+      content: content.meta.ogImage
     }
   ]
 };
 
 @Component({
   selector: 'app-home',
-  imports: [
-    Hero,
-    EngagementTracks,
-    MetricsTracking,
-    Advantage,
-    PersonalizedPlan,
-    Leadership,
-    Faq,
-    SendMessage
-  ],
+  imports: [Hero, Services, Leadership, Faq, Contact],
   template: `
-    <app-hero />
-    <app-engagement-tracks />
-    <app-metrics-tracking />
-    <app-advantage />
-    <app-personalized-plan />
-    <app-leadership />
-    <app-faq />
-    <app-send-message />
+    <app-hero [copy]="copy.hero" />
+    <div class="landing-sections">
+      <app-services [copy]="copy.services" />
+      <app-leadership [copy]="copy.about" />
+      <app-faq [copy]="copy.faq" />
+      <app-contact [copy]="copy.contact" />
+    </div>
   `
 })
-export default class Home {}
+export default class Home {
+  private readonly headerState = inject(HeaderState);
+  protected readonly copy = content;
+
+  constructor() {
+    this.headerState.hasDarkHero.set(true);
+  }
+}
