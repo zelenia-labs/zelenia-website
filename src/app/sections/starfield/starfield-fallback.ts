@@ -53,7 +53,7 @@ export function mountCanvas2DFallback(
 
     ctx.clearRect(0, 0, width, height);
     const target = CAMERA_STATES[state.activeView()];
-    const startShiftY = state.isHoveringStart ? 0.65 : 0;
+    const startShiftY = state.isHoveringStart ? 0.35 : 0;
     const desiredX = target.x + state.targetPointerX * 1.45;
     const desiredY = target.y + startShiftY - state.targetPointerY * 1.05;
 
@@ -69,7 +69,7 @@ export function mountCanvas2DFallback(
 
     let zStep = 0.00035;
     if (state.isHolding) zStep = 0.0024;
-    else if (state.isHoveringStart) zStep = 0.00085;
+    else if (state.isHoveringStart) zStep = 0.00048;
     else if (state.hoverMotion === 'stream') zStep = 0.0016;
     else if (state.hoverMotion === 'expand') zStep = 0.0009;
 

@@ -2,12 +2,13 @@ import { afterNextRender, Component, effect, inject, input, signal } from '@angu
 import { email, form, FormField, required, submit } from '@angular/forms/signals';
 import { LandingContent } from '../../content/landing.model';
 import { ProjectInquiryState } from '../../state/project-inquiry.state';
+import { NebulaParallax } from '../../ui/motion/nebula-parallax';
 import { ContactIntake } from './contact-intake';
 import { ContactFormModel } from './contact.model';
 
 @Component({
   selector: 'app-contact',
-  imports: [FormField],
+  imports: [FormField, NebulaParallax],
   template: `
     <section class="section-band section-offwhite" id="contact" aria-labelledby="contact-heading">
       <div class="container">
@@ -71,12 +72,12 @@ import { ContactFormModel } from './contact.model';
 
             <div class="field-group" data-reveal style="--reveal-delay: 240ms">
               <label class="field-label" for="contact-notes">
-                Website URL or brief project note
+                Website URL and brief project note
               </label>
               <textarea
                 class="field-textarea"
                 id="contact-notes"
-                placeholder="yourcompany.com: Tell us what feels slow, cluttered, or ready for a refresh."
+                placeholder="Share your website link and what feels slow, cluttered, or ready for an upgrade."
                 [formField]="contactForm.notes"
               ></textarea>
             </div>
@@ -84,6 +85,7 @@ import { ContactFormModel } from './contact.model';
             <button
               type="submit"
               class="btn-submit btn-nebula"
+              appNebulaParallax
               data-reveal
               style="--reveal-delay: 310ms"
               [disabled]="intake.isSubmitting()"

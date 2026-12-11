@@ -29,11 +29,33 @@
   --accent-indigo: #0f4c81;
   --hairline-light: #e5e7eb;
   --border-input: #cbd5e1;
-  --btn-cosmos-border-hover: #1e3a6c;
+  --btn-cosmos-border-hover: #252042;
+  --btn-nebula-rest:
+    radial-gradient(circle at 30% 34%, rgba(46, 39, 68, 0.56) 0%, transparent 50%),
+    radial-gradient(circle at 74% 68%, rgba(24, 34, 68, 0.52) 0%, transparent 50%),
+    linear-gradient(
+      135deg,
+      rgba(4, 5, 9, 0.9) 0%,
+      rgba(10, 12, 24, 0.9) 54%,
+      rgba(16, 15, 31, 0.9) 100%
+    );
+  --btn-nebula-cursor: radial-gradient(
+    circle 94px at 50% 50%,
+    rgba(64, 52, 98, 0.46) 0%,
+    rgba(34, 38, 72, 0.24) 48%,
+    transparent 78%
+  );
   --btn-nebula-hover:
-    radial-gradient(circle at 22% 28%, rgba(30, 58, 108, 0.72) 0%, transparent 58%),
-    radial-gradient(circle at 82% 76%, rgba(15, 76, 129, 0.56) 0%, transparent 55%),
-    linear-gradient(135deg, #06080d 0%, #101c34 52%, #182848 100%);
+    radial-gradient(circle at 30% 34%, rgba(56, 39, 108, 0.72) 0%, transparent 48%),
+    radial-gradient(circle at 74% 68%, rgba(28, 45, 104, 0.62) 0%, transparent 48%),
+    linear-gradient(135deg, #05070c 0%, #0d1024 54%, #171433 100%);
+  --btn-nebula-hover-light:
+    radial-gradient(circle at 30% 34%, rgba(108, 48, 218, 0.76) 0%, transparent 48%),
+    radial-gradient(circle at 74% 68%, rgba(44, 76, 204, 0.62) 0%, transparent 48%),
+    linear-gradient(135deg, #0b0d1b 0%, #151238 54%, #22144f 100%);
+  --btn-stroke-start: #94a3b8;
+  --btn-stroke-mid: #6085b8;
+  --btn-stroke-end: #3b5a8a;
 
   /* Semantic Status & Footer */
   --status-success: #065f46;

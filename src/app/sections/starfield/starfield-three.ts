@@ -147,6 +147,9 @@ export async function mountThreeStarfield(
   let lastTime = performance.now();
   let rafId = 0;
   let disposed = false;
+  let currentZSpeed = 0.038;
+  let currentXDrift = 0;
+  let currentYDrift = 0;
 
   const animate = (now: number): void => {
     if (disposed) return;
@@ -165,8 +168,8 @@ export async function mountThreeStarfield(
     const stateCfg = CAMERA_STATES[state.activeView()];
     const hoverX = state.hoverMotion === 'orbit' ? 1.4 : state.hoverMotion === 'expand' ? -1.1 : 0;
     const hoverZ = state.hoverMotion === 'expand' ? -1.6 : 0;
-    const startShiftY = state.isHoveringStart ? 0.65 : 0;
-    const startShiftZ = state.isHoveringStart ? -1.75 : 0;
+    const startShiftY = state.isHoveringStart ? 0.35 : 0;
+    const startShiftZ = state.isHoveringStart ? -0.85 : 0;
 
     desiredPos.set(
       stateCfg.pos.x + hoverX + state.pointerX * 2.15,
@@ -175,7 +178,7 @@ export async function mountThreeStarfield(
     );
     desiredLook.set(
       stateCfg.look.x + state.pointerX * 0.45,
-      stateCfg.look.y + (state.isHoveringStart ? 0.35 : 0) - state.pointerY * 0.3,
+      stateCfg.look.y + (state.isHoveringStart ? 0.18 : 0) - state.pointerY * 0.3,
       stateCfg.look.z
     );
 
@@ -191,19 +194,24 @@ export async function mountThreeStarfield(
       nebula.style.transform = `translate3d(${nebX}px, ${nebY}px, 0) scale(${nebScale})`;
     }
 
-    let zSpeed = 0.038;
-    let xDrift = 0;
-    let yDrift = 0;
-    if (state.isHolding) zSpeed = 0.28;
-    else if (state.isHoveringStart) zSpeed = 0.095;
-    else if (state.hoverMotion === 'stream') zSpeed = 0.22;
+    let targetZSpeed = 0.038;
+    let targetXDrift = 0;
+    let targetYDrift = 0;
+    if (state.isHolding) targetZSpeed = 0.28;
+    else if (state.isHoveringStart) targetZSpeed = 0.052;
+    else if (state.hoverMotion === 'stream') targetZSpeed = 0.22;
     else if (state.hoverMotion === 'orbit') {
-      zSpeed = 0.05;
-      xDrift = 0.045;
+      targetZSpeed = 0.05;
+      targetXDrift = 0.045;
     } else if (state.hoverMotion === 'expand') {
-      zSpeed = 0.11;
-      yDrift = 0.032;
+      targetZSpeed = 0.11;
+      targetYDrift = 0.032;
     }
+
+    const speedDamp = 1 - Math.exp(-2.4 * dtSec);
+    currentZSpeed += (targetZSpeed - currentZSpeed) * speedDamp;
+    currentXDrift += (targetXDrift - currentXDrift) * speedDamp;
+    currentYDrift += (targetYDrift - currentYDrift) * speedDamp;
 
     const posAttr = starGeo.getAttribute('position') as import('three').BufferAttribute;
     const arr = posAttr.array as Float32Array;
@@ -211,9 +219,9 @@ export async function mountThreeStarfield(
       const xIdx = i * 3;
       const yIdx = xIdx + 1;
       const zIdx = xIdx + 2;
-      arr[zIdx] += zSpeed * dtFrames;
-      arr[xIdx] += xDrift * dtFrames;
-      arr[yIdx] += yDrift * dtFrames;
+      arr[zIdx] += currentZSpeed * dtFrames;
+      arr[xIdx] += currentXDrift * dtFrames;
+      arr[yIdx] += currentYDrift * dtFrames;
       if (arr[zIdx] > 15.5) {
         arr[zIdx] = -94;
         arr[xIdx] = (Math.random() - 0.5) * 84;

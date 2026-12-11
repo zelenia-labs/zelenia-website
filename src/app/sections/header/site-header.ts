@@ -2,10 +2,11 @@ import { afterNextRender, Component, computed, DestroyRef, inject, signal } from
 import { Router, RouterLink } from '@angular/router';
 import { HeaderState } from '../../state/header.state';
 import { smoothScrollToId } from '../../ui/motion/motion-prefs';
+import { NebulaParallax } from '../../ui/motion/nebula-parallax';
 
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink],
+  imports: [RouterLink, NebulaParallax],
   template: `
     <header
       class="hero-header"
@@ -40,6 +41,7 @@ import { smoothScrollToId } from '../../ui/motion/motion-prefs';
             <li>
               <a
                 class="nav-cta btn-nebula"
+                appNebulaParallax
                 routerLink="/"
                 fragment="contact"
                 (click)="scrollToSection($event, 'contact')"

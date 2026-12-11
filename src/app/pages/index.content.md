@@ -60,9 +60,9 @@ faq:
     - question: Will you sign an NDA before reviewing my site?
       answer: Yes. We are NDA-ready from day one and can sign your mutual NDA before looking at any private repositories, analytics, or staging links.
     - question: How soon do I hear back after sending my URL?
-      answer: We review your site manually and reply directly within one business day with concrete findings and next steps.
+      answer: We review your site manually and reply directly within two business days with concrete findings and next steps.
 contact:
-  heading: Get a direct review of your site.
-  subtext: Share your URL or what is slowing you down. We inspect it ourselves and reply within one business day.
+  heading: Request a review of your site.
+  subtext: Share what is slowing you down. We inspect it ourselves and reply within two business days.
   submitLabel: Request my review
 ---

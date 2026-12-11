@@ -3,9 +3,12 @@ import { LandingContent } from '../../content/landing.model';
 import { ProjectInquiryState } from '../../state/project-inquiry.state';
 import { HoverMotion, StageView, StarfieldState } from '../../state/starfield.state';
 import { prefersReducedMotion, smoothScrollToId } from '../../ui/motion/motion-prefs';
+import { NebulaParallax } from '../../ui/motion/nebula-parallax';
+import { PillStroke } from '../../ui/motion/pill-stroke';
 
 @Component({
   selector: 'app-spatial-stage',
+  imports: [PillStroke, NebulaParallax],
   template: `
     <div class="spatial-stage">
       <!-- View 0: Overview -->
@@ -28,11 +31,13 @@ import { prefersReducedMotion, smoothScrollToId } from '../../ui/motion/motion-p
           #startBtn
           type="button"
           class="btn-pill btn-pill-primary hero-cascade"
+          appNebulaParallax
           style="--hero-delay: 180ms"
           (pointerenter)="starfieldState.isHoveringStart = true"
           (pointerleave)="starfieldState.isHoveringStart = false"
           (click)="onStartFlow()"
         >
+          <app-pill-stroke />
           <span>{{ copy().primaryCta }}</span>
           <span class="btn-arrow" aria-hidden="true">&rarr;</span>
         </button>
@@ -101,7 +106,8 @@ import { prefersReducedMotion, smoothScrollToId } from '../../ui/motion/motion-p
               [value]="urlDraft()"
               (input)="onUrlInput($event)"
             />
-            <button type="submit" class="btn-pill btn-pill-primary">
+            <button type="submit" class="btn-pill btn-pill-primary" appNebulaParallax>
+              <app-pill-stroke />
               <span>{{ copy().urlSubmitLabel }}</span>
               <span class="btn-arrow" aria-hidden="true">&rarr;</span>
             </button>
