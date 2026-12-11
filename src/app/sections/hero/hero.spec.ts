@@ -21,6 +21,6 @@ describe('Hero', () => {
     const h1 = el.querySelector('h1.hero-title');
     expect(h1).toBeTruthy();
     expect(h1?.querySelector('.hero-title-italic')?.textContent?.trim()).toBe('light speed');
-    expect(el.querySelector('.btn-pill-primary')?.textContent).toContain('Start a Project');
+    expect(el.querySelector('.btn-pill-primary')?.textContent).toContain('Improve your website');
   });
 });

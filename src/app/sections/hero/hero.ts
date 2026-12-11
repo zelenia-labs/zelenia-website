@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { LandingContent } from '../../content/landing.model';
 import { StarfieldState } from '../../state/starfield.state';
+import { prefersReducedMotion } from '../../ui/motion/motion-prefs';
 import { StarfieldBackdrop } from '../starfield/starfield-backdrop';
 import { SpatialStage } from './spatial-stage';
 
@@ -42,18 +43,19 @@ export class Hero {
       const shell = this.heroShell()?.nativeElement;
       if (!shell) return;
 
-      const reducedMotion =
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+      const reducedMotion = prefersReducedMotion();
+      let heroHeight = shell.offsetHeight || window.innerHeight;
       let heroWheelLockUntil = 0;
       let touchStartY = 0;
       let scrollTicking = false;
       let scrollRafId = 0;
 
+      const updateHeroHeight = (): void => {
+        heroHeight = shell.offsetHeight || window.innerHeight;
+      };
+
       const updateScrollDepth = (): void => {
         scrollTicking = false;
-        const heroHeight = shell.offsetHeight || window.innerHeight;
         const raw = Math.min(Math.max(window.scrollY / Math.max(heroHeight, 1), 0), 1.35);
         this.starfieldState.scrollProgress = raw;
         if (!reducedMotion) {
@@ -67,25 +69,39 @@ export class Hero {
         scrollRafId = window.requestAnimationFrame(updateScrollDepth);
       };
 
-      const onWheel = (e: WheelEvent): void => {
+      const handleHeroStepGesture = (
+        event: Event,
+        deltaY: number,
+        maxScrollY: number,
+        forwardThreshold: number,
+        backThreshold: number
+      ): void => {
         const now = performance.now();
         if (now < heroWheelLockUntil && window.scrollY <= 80) {
-          e.preventDefault();
+          event.preventDefault();
           if (window.scrollY > 0) window.scrollTo(0, 0);
           return;
         }
         const active = this.starfieldState.activeView();
-        if (window.scrollY <= 60 && active === 'overview' && e.deltaY > 2) {
-          e.preventDefault();
+        if (window.scrollY <= maxScrollY && active === 'overview' && deltaY > forwardThreshold) {
+          event.preventDefault();
           if (window.scrollY > 0) window.scrollTo(0, 0);
           heroWheelLockUntil = now + 1200;
           this.stage()?.switchView('paths', false);
-        } else if (window.scrollY <= 40 && active === 'paths' && e.deltaY < -4) {
-          e.preventDefault();
+        } else if (
+          window.scrollY <= Math.min(maxScrollY, 40) &&
+          active === 'paths' &&
+          deltaY < backThreshold
+        ) {
+          event.preventDefault();
           if (window.scrollY > 0) window.scrollTo(0, 0);
           heroWheelLockUntil = now + 1150;
           this.stage()?.switchView('overview', false);
         }
+      };
+
+      const onWheel = (e: WheelEvent): void => {
+        handleHeroStepGesture(e, e.deltaY, 60, 2, -4);
       };
 
       const onTouchStart = (e: TouchEvent): void => {
@@ -93,24 +109,8 @@ export class Hero {
       };
 
       const onTouchMove = (e: TouchEvent): void => {
-        const now = performance.now();
-        if (now < heroWheelLockUntil && window.scrollY <= 60) {
-          e.preventDefault();
-          return;
-        }
         const dy = touchStartY - (e.touches[0]?.clientY ?? touchStartY);
-        const active = this.starfieldState.activeView();
-        if (window.scrollY <= 20 && active === 'overview' && dy > 18) {
-          e.preventDefault();
-          if (window.scrollY > 0) window.scrollTo(0, 0);
-          heroWheelLockUntil = now + 1200;
-          this.stage()?.switchView('paths', false);
-        } else if (window.scrollY <= 20 && active === 'paths' && dy < -18) {
-          e.preventDefault();
-          if (window.scrollY > 0) window.scrollTo(0, 0);
-          heroWheelLockUntil = now + 1150;
-          this.stage()?.switchView('overview', false);
-        }
+        handleHeroStepGesture(e, dy, 20, 18, -18);
       };
 
       const onPointerMove = (e: PointerEvent): void => {
@@ -135,6 +135,7 @@ export class Hero {
         else if (active === 'paths') this.stage()?.switchView('overview');
       };
 
+      window.addEventListener('resize', updateHeroHeight, { passive: true });
       window.addEventListener('wheel', onWheel, { passive: false });
       shell.addEventListener('touchstart', onTouchStart, { passive: true });
       shell.addEventListener('touchmove', onTouchMove, { passive: false });
@@ -145,6 +146,7 @@ export class Hero {
       window.addEventListener('keydown', onKeyDown);
 
       this.destroyRef.onDestroy(() => {
+        window.removeEventListener('resize', updateHeroHeight);
         window.removeEventListener('wheel', onWheel);
         shell.removeEventListener('touchstart', onTouchStart);
         shell.removeEventListener('touchmove', onTouchMove);

@@ -83,7 +83,7 @@ import { ContactFormModel } from './contact.model';
 
             <button
               type="submit"
-              class="btn-submit"
+              class="btn-submit btn-nebula"
               data-reveal
               style="--reveal-delay: 310ms"
               [disabled]="intake.isSubmitting()"

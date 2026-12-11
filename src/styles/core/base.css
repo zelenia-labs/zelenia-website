@@ -114,6 +114,38 @@ main {
   transform: translateX(3px);
 }
 
+/* Shared dark nebula button (used by header CTA & contact submit) */
+.btn-nebula {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 999px;
+  background: var(--ink-dark);
+  color: var(--ink-pure-white);
+  transition:
+    border-color 260ms ease,
+    color 220ms ease;
+}
+
+.btn-nebula::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--btn-nebula-hover);
+  opacity: 0;
+  transition: opacity 320ms var(--ease-out-expo);
+}
+
+.btn-nebula:hover:not(:disabled)::before,
+.btn-nebula:focus-visible:not(:disabled)::before {
+  opacity: 1;
+}
+
 @keyframes heroCascadeIn {
   from {
     opacity: 0;

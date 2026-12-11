@@ -29,9 +29,11 @@
   --accent-indigo: #0f4c81;
   --hairline-light: #e5e7eb;
   --border-input: #cbd5e1;
-  --btn-dark-hover: #27272a;
-  --btn-cosmos-hover-start: #070b14;
-  --btn-cosmos-hover-end: #182848;
+  --btn-cosmos-border-hover: #1e3a6c;
+  --btn-nebula-hover:
+    radial-gradient(circle at 22% 28%, rgba(30, 58, 108, 0.72) 0%, transparent 58%),
+    radial-gradient(circle at 82% 76%, rgba(15, 76, 129, 0.56) 0%, transparent 55%),
+    linear-gradient(135deg, #06080d 0%, #101c34 52%, #182848 100%);
 
   /* Semantic Status & Footer */
   --status-success: #065f46;

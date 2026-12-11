@@ -97,26 +97,9 @@
   justify-self: start;
   padding: 0.95rem 1.85rem;
   border: 0;
-  border-radius: 999px;
-  background: var(--ink-dark);
-  color: var(--ink-pure-white);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    background 240ms ease,
-    box-shadow 240ms var(--ease-out-expo),
-    transform 200ms var(--ease-out-expo);
-}
-
-.btn-submit:hover:not(:disabled) {
-  background: linear-gradient(
-    135deg,
-    var(--btn-cosmos-hover-start) 0%,
-    var(--btn-cosmos-hover-end) 100%
-  );
-  box-shadow: 0 12px 26px -10px rgba(16, 28, 52, 0.55);
-  transform: translateY(-1px);
 }
 
 .btn-submit:disabled {

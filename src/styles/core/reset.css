@@ -38,6 +38,18 @@ textarea {
   font-family: inherit;
 }
 
+:focus-visible {
+  outline: 1.5px solid var(--accent-indigo);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.hero-shell :focus-visible,
+.site-footer :focus-visible,
+.hero-header:not(.is-scrolled-light) :focus-visible {
+  outline-color: var(--silver-mid);
+}
+
 .skip-link {
   position: absolute;
   top: -100px;

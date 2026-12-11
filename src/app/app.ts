@@ -19,7 +19,7 @@ import { SiteFooter } from './sections/footer/site-footer';
   selector: 'app-root',
   imports: [RouterOutlet, SiteHeader, SiteFooter],
   template: `
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#services">Skip to main content</a>
     <app-site-header />
     <main #mainContent id="main-content" tabindex="-1">
       <router-outlet (activate)="onRouteActivate()" />

@@ -1,6 +1,7 @@
 import { afterNextRender, Component, computed, DestroyRef, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { HeaderState } from '../../state/header.state';
+import { smoothScrollToId } from '../../ui/motion/motion-prefs';
 
 @Component({
   selector: 'app-site-header',
@@ -14,14 +15,38 @@ import { HeaderState } from '../../state/header.state';
     >
       <div class="container">
         <nav class="hero-nav" aria-label="Primary navigation">
-          <a class="brand-mark" routerLink="/" fragment="top">
+          <a
+            class="brand-mark"
+            routerLink="/"
+            fragment="top"
+            (click)="scrollToSection($event, 'top')"
+          >
             <span>Zelenia Studio</span>
           </a>
           <ul class="nav-links">
-            <li><a routerLink="/" fragment="services">What You Get</a></li>
-            <li><a routerLink="/" fragment="about">Who You Work With</a></li>
-            <li><a routerLink="/" fragment="faq">Questions</a></li>
-            <li><a class="nav-cta" routerLink="/" fragment="contact">Request a Review</a></li>
+            <li>
+              <a routerLink="/" fragment="services" (click)="scrollToSection($event, 'services')">
+                What you get
+              </a>
+            </li>
+            <li>
+              <a routerLink="/" fragment="about" (click)="scrollToSection($event, 'about')">
+                Who you work with
+              </a>
+            </li>
+            <li>
+              <a routerLink="/" fragment="faq" (click)="scrollToSection($event, 'faq')">FAQ</a>
+            </li>
+            <li>
+              <a
+                class="nav-cta btn-nebula"
+                routerLink="/"
+                fragment="contact"
+                (click)="scrollToSection($event, 'contact')"
+              >
+                Work with us
+              </a>
+            </li>
           </ul>
         </nav>
       </div>
@@ -30,6 +55,7 @@ import { HeaderState } from '../../state/header.state';
 })
 export class SiteHeader {
   private readonly headerState = inject(HeaderState);
+  private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly isNavHidden = signal(false);
@@ -86,5 +112,13 @@ export class SiteHeader {
         if (rafId) window.cancelAnimationFrame(rafId);
       });
     });
+  }
+
+  protected scrollToSection(event: Event, id: string): void {
+    const currentPath = this.router.url.split('#')[0] || '/';
+    if (currentPath !== '/') return;
+    if (smoothScrollToId(id)) {
+      event.preventDefault();
+    }
   }
 }

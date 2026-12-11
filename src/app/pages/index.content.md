@@ -10,7 +10,7 @@ hero:
   titleLead: at
   titleEmphasis: light speed
   subtitle: Your website should open instantly and look sharp on every screen. We take slow, outdated sites and engineer them for speed and growth.
-  primaryCta: Start a Project
+  primaryCta: Improve your website
   pathsHeading: What do you want to improve first?
   urlHeading: Where should we look?
   urlPlaceholder: yourcompany.com
@@ -64,5 +64,5 @@ faq:
 contact:
   heading: Get a direct review of your site.
   subtext: Share your URL or what is slowing you down. We inspect it ourselves and reply within one business day.
-  submitLabel: Request My Review
+  submitLabel: Request my review
 ---

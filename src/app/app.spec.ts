@@ -15,7 +15,7 @@ describe('App', () => {
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelector('.skip-link')?.getAttribute('href')).toBe('#main-content');
+    expect(el.querySelector('.skip-link')?.getAttribute('href')).toBe('#services');
     expect(el.querySelector('app-site-header')).toBeTruthy();
     expect(el.querySelector('main#main-content')).toBeTruthy();
     expect(el.querySelector('app-site-footer')).toBeTruthy();

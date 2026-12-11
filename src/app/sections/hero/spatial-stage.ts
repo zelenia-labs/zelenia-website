@@ -2,6 +2,7 @@ import { Component, DestroyRef, ElementRef, inject, input, signal, viewChild } f
 import { LandingContent } from '../../content/landing.model';
 import { ProjectInquiryState } from '../../state/project-inquiry.state';
 import { HoverMotion, StageView, StarfieldState } from '../../state/starfield.state';
+import { prefersReducedMotion, smoothScrollToId } from '../../ui/motion/motion-prefs';
 
 @Component({
   selector: 'app-spatial-stage',
@@ -204,15 +205,8 @@ export class SpatialStage {
       const focusLabel = this.selectedFocus() || 'Website optimization';
       this.inquiryState.setContext(focusLabel, parsed.href, parsed.hostname);
 
-      const reducedMotion =
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const contactSection = document.getElementById('contact');
-      contactSection?.scrollIntoView({
-        behavior: reducedMotion ? 'auto' : 'smooth',
-        block: 'start'
-      });
+      const reducedMotion = prefersReducedMotion();
+      smoothScrollToId('contact');
 
       if (this.focusTimer !== null) window.clearTimeout(this.focusTimer);
       this.focusTimer = window.setTimeout(

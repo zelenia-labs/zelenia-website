@@ -1,3 +1,5 @@
+import { prefersReducedMotion } from './motion-prefs';
+
 /**
  * One-shot reading-level cascade scroll reveal engine.
  * Safe for SSR and prerendering; respects prefers-reduced-motion.
@@ -14,11 +16,7 @@ export function initScrollReveal(rootElement: HTMLElement = document.body): () =
   const targets = rootElement.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)');
   if (targets.length === 0) return NOOP;
 
-  const prefersReducedMotion =
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
     targets.forEach((el) => el.classList.add('is-visible'));
     return NOOP;
   }

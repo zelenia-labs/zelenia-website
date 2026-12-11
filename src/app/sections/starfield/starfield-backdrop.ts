@@ -8,6 +8,7 @@ import {
   viewChild
 } from '@angular/core';
 import { StarfieldState } from '../../state/starfield.state';
+import { prefersReducedMotion } from '../../ui/motion/motion-prefs';
 import { mountStaticStarfield } from './starfield-static';
 
 @Component({
@@ -62,9 +63,7 @@ export class StarfieldBackdrop {
     const canvas = this.starCanvas()?.nativeElement;
     if (!canvas) return;
 
-    const reducedMotion =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = prefersReducedMotion();
     const isMobile =
       typeof window.matchMedia === 'function' &&
       (window.matchMedia('(max-width: 767px)').matches ||

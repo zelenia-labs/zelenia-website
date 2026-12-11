@@ -30,8 +30,8 @@
 }
 
 .hero-header.is-scrolled-light .brand-mark,
-.hero-header.is-scrolled-light .nav-links a:hover,
-.hero-header.is-scrolled-light .nav-links a:focus-visible {
+.hero-header.is-scrolled-light .nav-links a:not(.nav-cta):hover,
+.hero-header.is-scrolled-light .nav-links a:not(.nav-cta):focus-visible {
   color: var(--ink-dark);
 }
 
@@ -39,16 +39,15 @@
   color: var(--ink-dark-muted);
 }
 
-.hero-header.is-scrolled-light .nav-cta {
+.hero-header.is-scrolled-light .nav-links a.nav-cta {
   background: var(--ink-dark);
   border-color: var(--ink-dark);
   color: var(--ink-pure-white);
 }
 
-.hero-header.is-scrolled-light .nav-cta:hover,
-.hero-header.is-scrolled-light .nav-cta:focus-visible {
-  background: var(--btn-dark-hover);
-  border-color: var(--btn-dark-hover);
+.hero-header.is-scrolled-light .nav-links a.nav-cta:hover,
+.hero-header.is-scrolled-light .nav-links a.nav-cta:focus-visible {
+  border-color: var(--btn-cosmos-border-hover);
   color: var(--ink-pure-white);
 }
 
@@ -81,7 +80,7 @@
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(1.25rem, 3.2vw, 2.5rem);
+  gap: clamp(0.35rem, 1.2vw, 0.75rem);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -90,8 +89,17 @@
   color: var(--ink-light-muted);
 }
 
+.brand-mark:focus-visible,
+.nav-links a:focus-visible {
+  border-radius: 999px;
+}
+
 .nav-links a {
-  padding-block: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.48rem 1.05rem;
+  border-radius: 999px;
   transition:
     color 220ms ease,
     border-color 220ms ease,
@@ -103,18 +111,16 @@
   color: var(--ink-pure-white);
 }
 
-.nav-cta {
-  padding: 0.48rem 1.05rem;
+.nav-links a.nav-cta {
   border: 1px solid rgba(244, 246, 249, 0.34);
-  border-radius: 999px;
   background: rgba(244, 246, 249, 0.06);
   color: var(--ink-pure-white);
 }
 
-.nav-cta:hover,
-.nav-cta:focus-visible {
-  background: rgba(244, 246, 249, 0.14);
-  border-color: rgba(244, 246, 249, 0.65);
+.nav-links a.nav-cta:hover,
+.nav-links a.nav-cta:focus-visible {
+  border-color: var(--btn-cosmos-border-hover);
+  color: var(--ink-pure-white);
 }
 
 @media (max-width: 640px) {

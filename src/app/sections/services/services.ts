@@ -4,7 +4,12 @@ import { LandingContent } from '../../content/landing.model';
 @Component({
   selector: 'app-services',
   template: `
-    <section class="section-band section-white" id="services" aria-labelledby="services-heading">
+    <section
+      class="section-band section-white"
+      id="services"
+      aria-labelledby="services-heading"
+      tabindex="-1"
+    >
       <div class="container">
         <h2 class="section-heading" id="services-heading" data-reveal style="--reveal-delay: 0ms">
           {{ copy().heading }}
