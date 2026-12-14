@@ -1,12 +1,12 @@
 import { afterNextRender, Component, computed, DestroyRef, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { HeaderState } from '../../state/header.state';
 import { smoothScrollToId } from '../../ui/motion/motion-prefs';
 import { NebulaParallax } from '../../ui/motion/nebula-parallax';
 
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, NebulaParallax],
+  imports: [NebulaParallax],
   template: `
     <header
       class="hero-header"
@@ -16,35 +16,25 @@ import { NebulaParallax } from '../../ui/motion/nebula-parallax';
     >
       <div class="container">
         <nav class="hero-nav" aria-label="Primary navigation">
-          <a
-            class="brand-mark"
-            routerLink="/"
-            fragment="top"
-            (click)="scrollToSection($event, 'top')"
-          >
+          <a class="brand-mark" href="#top" (click)="onNavClick($event, 'top')">
             <span>Zelenia Studio</span>
           </a>
           <ul class="nav-links">
             <li>
-              <a routerLink="/" fragment="services" (click)="scrollToSection($event, 'services')">
-                What you get
-              </a>
+              <a href="#services" (click)="onNavClick($event, 'services')">What you get</a>
             </li>
             <li>
-              <a routerLink="/" fragment="about" (click)="scrollToSection($event, 'about')">
-                Who you work with
-              </a>
+              <a href="#about" (click)="onNavClick($event, 'about')">Who you work with</a>
             </li>
             <li>
-              <a routerLink="/" fragment="faq" (click)="scrollToSection($event, 'faq')">FAQ</a>
+              <a href="#faq" (click)="onNavClick($event, 'faq')">FAQ</a>
             </li>
             <li>
               <a
                 class="nav-cta btn-nebula"
                 appNebulaParallax
-                routerLink="/"
-                fragment="contact"
-                (click)="scrollToSection($event, 'contact')"
+                href="#contact"
+                (click)="onNavClick($event, 'contact')"
               >
                 Work with us
               </a>
@@ -116,11 +106,13 @@ export class SiteHeader {
     });
   }
 
-  protected scrollToSection(event: Event, id: string): void {
+  protected onNavClick(event: Event, id: string): void {
+    event.preventDefault();
     const currentPath = this.router.url.split('#')[0] || '/';
-    if (currentPath !== '/') return;
-    if (smoothScrollToId(id)) {
-      event.preventDefault();
+    if (currentPath === '/') {
+      smoothScrollToId(id);
+      return;
     }
+    void this.router.navigate(['/'], { fragment: id });
   }
 }
