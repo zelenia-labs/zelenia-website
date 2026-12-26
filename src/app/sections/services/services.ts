@@ -15,7 +15,7 @@ import { LandingContent } from '../../content/landing.model';
           {{ copy().heading }}
         </h2>
 
-        <div class="services-grid split-columns">
+        <div class="services-grid">
           @for (item of copy().items; track item.title; let i = $index) {
             <article class="service-col">
               <h3 class="service-title" data-reveal [style.--reveal-delay]="80 + i * 80 + 'ms'">

@@ -1,20 +1,35 @@
 .services-grid {
   --split-divider: rgba(17, 19, 23, 0.12);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0;
 }
 
 .service-col {
-  padding: 0.25rem clamp(1.25rem, 2.5vw, 2.25rem) 0.25rem 0;
+  position: relative;
+  padding: 0.25rem clamp(1.5rem, 3vw, 2.75rem) clamp(1.75rem, 3vw, 2.5rem) 0;
 }
 
-.service-col:nth-child(n + 2) {
-  padding-left: clamp(1.25rem, 2.5vw, 2.25rem);
-}
-
-.service-col:last-child {
+.service-col:nth-child(even) {
+  padding-left: clamp(1.5rem, 3vw, 2.75rem);
   padding-right: 0;
+}
+
+.service-col:nth-child(even)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14%;
+  height: 72%;
+  width: 1px;
+  background: var(--split-divider);
+  pointer-events: none;
+}
+
+.service-col:nth-child(n + 3) {
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding-bottom: 0.25rem;
+  border-top: 1px solid var(--split-divider);
 }
 
 @media (max-width: 820px) {
@@ -23,12 +38,26 @@
     gap: 0;
   }
 
-  .service-col {
+  .service-col,
+  .service-col:nth-child(even),
+  .service-col:nth-child(n + 3) {
     padding: 1.5rem 0;
+    border-top: none;
   }
 
-  .service-col:nth-child(n + 2) {
-    padding-left: 0;
+  .service-col:nth-child(even)::before {
+    content: none;
+  }
+
+  .service-col:nth-child(n + 2)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 32%;
+    height: 1px;
+    background: var(--split-divider);
+    pointer-events: none;
   }
 }
 
