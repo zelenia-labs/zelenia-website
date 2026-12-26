@@ -34,6 +34,8 @@ services:
       description: You replace dated clutter with clear hierarchy and intentional design built around the conversions you care about.
     - title: Visibility across search and AI
       description: Your site is structured to win in Google search, social previews, and AI recommendations, built directly by senior specialists.
+    - title: Effortless content updates
+      description: Edit pages, copy, and media yourself through a modern CMS with automatic publishing, zero server maintenance, and $0/month hosting under your own account.
 about:
   heading: You work directly with the specialists.
   members:
@@ -55,6 +57,8 @@ faq:
   items:
     - question: Do you rebuild my backend, database, or CMS?
       answer: No. We focus strictly on your interface, speed, and front-end architecture, so you get faster results without touching or migrating your existing backend or APIs.
+    - question: Can I update my site's content myself?
+      answer: Yes. We can set up a content management system (CMS) on the provider's free plan under an account you own, at $0/month within standard usage limits. If your business later exceeds those quotas or requires enterprise features, you assume the provider subscription directly.
     - question: Who actually designs and writes my code?
       answer: Alejandro and Yolanda handle your project directly from first audit to launch. You never get passed to account managers or junior developers.
     - question: Will you sign an NDA before reviewing my site?
